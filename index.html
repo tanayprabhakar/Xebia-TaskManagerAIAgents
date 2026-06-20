@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTask — Elegant Task Manager</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="A modern, elegant, responsive Smart Task Manager. Keep track of priorities, due dates, and completion status in style with dark mode.">
+  
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="check-square"></i>
+        </div>
+        <div>
+          <h1>SmartTask</h1>
+          <p class="tagline">Organize, prioritize, and conquer your day</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon"></i>
+      </button>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="stats-dashboard" aria-label="Task Statistics">
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <i data-lucide="clock"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Pending Tasks</span>
+          <span class="stat-value" id="pending-count">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon completed">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Completed Tasks</span>
+          <span class="stat-value" id="completed-count">0</span>
+        </div>
+      </div>
+      <div class="stat-card total-tasks-card">
+        <div class="stat-progress-container">
+          <svg class="progress-ring" width="60" height="60">
+            <circle class="progress-ring__circle-bg" stroke="var(--border-color)" stroke-width="6" fill="transparent" r="24" cx="30" cy="30"/>
+            <circle class="progress-ring__circle" id="progress-circle" stroke="var(--primary)" stroke-width="6" fill="transparent" r="24" cx="30" cy="30"/>
+          </svg>
+          <span class="progress-percentage" id="progress-percentage">0%</span>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Progress</span>
+          <span class="stat-value" id="total-count">0 Tasks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Creator Panel -->
+    <section class="task-creator-panel" aria-label="Add New Task">
+      <form id="task-form" class="task-form">
+        <div class="form-group input-main">
+          <label for="task-title" class="sr-only">Task Title</label>
+          <input type="text" id="task-title" placeholder="What needs to be done?" required autocomplete="off">
+        </div>
+        
+        <div class="form-row-actions">
+          <div class="form-group flex-1">
+            <label for="task-priority" class="form-label">Priority</label>
+            <div class="select-wrapper">
+              <select id="task-priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+              <i data-lucide="chevron-down" class="select-chevron"></i>
+            </div>
+          </div>
+          
+          <div class="form-group flex-1">
+            <label for="task-due-date" class="form-label">Due Date</label>
+            <div class="date-input-wrapper">
+              <input type="date" id="task-due-date">
+              <i data-lucide="calendar" class="date-icon"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add-task" id="btn-add-task">
+            <i data-lucide="plus"></i>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-panel" aria-label="Search and Filter Tasks">
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search tasks by title...">
+      </div>
+
+      <div class="filter-sort-controls">
+        <div class="select-wrapper filter-wrapper">
+          <select id="filter-priority">
+            <option value="all">All Priorities</option>
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <i data-lucide="filter" class="control-icon-left"></i>
+          <i data-lucide="chevron-down" class="select-chevron"></i>
+        </div>
+
+        <div class="select-wrapper sort-wrapper">
+          <select id="sort-by">
+            <option value="date-created">Date Created</option>
+            <option value="due-date">Due Date</option>
+            <option value="priority">Priority Order</option>
+            <option value="alphabetical">Alphabetical</option>
+          </select>
+          <i data-lucide="arrow-up-down" class="control-icon-left"></i>
+          <i data-lucide="chevron-down" class="select-chevron"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Lists Container -->
+    <main class="lists-container">
+      <!-- Pending List -->
+      <section class="list-section" aria-labelledby="pending-heading">
+        <div class="section-header">
+          <h2 id="pending-heading">Pending</h2>
+          <span class="badge badge-pending" id="pending-badge-count">0</span>
+        </div>
+        <div class="tasks-list" id="pending-list" data-status="pending">
+          <!-- Dynamically populated -->
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <p class="empty-state-title">All tasks cleared!</p>
+            <p class="empty-state-desc">Add a task above to kickstart your productivity.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completed List -->
+      <section class="list-section" aria-labelledby="completed-heading">
+        <div class="section-header">
+          <h2 id="completed-heading">Completed</h2>
+          <span class="badge badge-completed" id="completed-badge-count">0</span>
+        </div>
+        <div class="tasks-list" id="completed-list" data-status="completed">
+          <!-- Dynamically populated -->
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i data-lucide="inbox"></i>
+            </div>
+            <p class="empty-state-title">No completed tasks yet</p>
+            <p class="empty-state-desc">Your accomplishments will gather here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toast-notification" role="alert" aria-live="polite">
+      <i data-lucide="check" class="toast-icon"></i>
+      <span class="toast-message">Task updated successfully!</span>
+    </div>
+  </div>
+
+  <!-- Lucide Icon Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Application JS -->
+  <script src="script.js"></script>
+</body>
+</html>
